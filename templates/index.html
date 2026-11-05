@@ -1,0 +1,309 @@
+{% load static %}
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#124b38" />
+    <title>LeafDetect — Deteksi Penyakit Daun Bawang</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}" />
+  </head>
+
+  <body>
+    <header class="navbar">
+      <a href="#beranda" class="brand">
+        <span class="brand-icon">🌿</span>
+        <span
+          ><strong>LeafDetect</strong
+          ><small>Deteksi Penyakit Daun Bawang</small></span
+        >
+      </a>
+      <nav>
+        <a href="#beranda">Beranda</a>
+        <a href="#deteksi">Deteksi</a>
+        <a href="#riwayat">Riwayat</a>
+        <a href="#tentang">Tentang</a>
+      </nav>
+      <button id="themeToggle" class="button outline" type="button">
+        ☼ Tema
+      </button>
+    </header>
+
+    <main>
+      <section id="beranda" class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">SMART AGRICULTURE · AI VISION</span>
+          <h1>Deteksi Penyakit<br />Daun Bawang</h1>
+          <p>
+            Periksa kondisi daun bawang menggunakan kecerdasan buatan. Unggah
+            foto atau arahkan kamera untuk mendapatkan prediksi awal.
+          </p>
+          <div class="features">
+            <div><b>⚡ Cepat</b><small>Analisis otomatis</small></div>
+            <div><b>◎ Berbasis AI</b><small>Model deep learning</small></div>
+            <div><b>🌱 Praktis</b><small>Unggah atau kamera</small></div>
+          </div>
+          <a href="#deteksi" class="button primary">Mulai Deteksi →</a>
+        </div>
+        <div class="hero-photo">
+          <div class="quote">
+            Tanaman sehat,<br />hasil panen<br />lebih optimal.
+          </div>
+        </div>
+      </section>
+
+      <section id="deteksi" class="section">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">PEMERIKSAAN TANAMAN</span>
+            <h2>Deteksi penyakit daun</h2>
+            <p>Pilih gambar atau nyalakan kamera untuk analisis otomatis.</p>
+          </div>
+          <div class="api-pill">
+            <span id="apiDot" class="dot"></span
+            ><span id="apiStatus">Memeriksa API...</span>
+          </div>
+        </div>
+
+        <div class="detection-grid">
+          <article class="panel">
+            <div class="panel-title">
+              <span class="panel-icon">▧</span>
+              <div>
+                <h3>Unggah Gambar</h3>
+                <p>Pilih foto daun dari perangkat.</p>
+              </div>
+            </div>
+
+            <input
+              type="file"
+              id="imageInput"
+              accept="image/jpeg,image/png,image/webp"
+              hidden
+            />
+            <div id="dropZone" class="drop-zone" role="button" tabindex="0">
+              <img id="previewImage" alt="Pratinjau gambar" hidden />
+              <div id="uploadPlaceholder">
+                <div class="upload-icon">⇧</div>
+                <b>Seret gambar ke sini</b>
+                <p>atau pilih dari perangkat</p>
+                <button type="button" id="chooseImage" class="button primary">
+                  Pilih File
+                </button>
+              </div>
+            </div>
+            <p id="fileName" class="muted center">
+              JPG, PNG, WEBP · Maksimal 10 MB
+            </p>
+            <div class="button-row">
+              <button id="analyzeButton" class="button primary" disabled>
+                ✦ Analisis Gambar
+              </button>
+              <button id="clearButton" class="button outline">Hapus</button>
+            </div>
+
+            <div class="divider"><span>DETEKSI KAMERA REAL-TIME</span></div>
+            <div class="camera-box">
+              <video id="camera" autoplay playsinline muted hidden></video>
+              <div id="cameraPlaceholder" class="camera-placeholder">
+                <span>◉</span>
+                <p>Kamera belum aktif</p>
+              </div>
+              <span id="liveBadge" class="live-badge" hidden>● LIVE</span>
+            </div>
+            <div class="camera-info">
+              <span>Status kamera</span
+              ><strong id="cameraStatus">Tidak aktif</strong>
+            </div>
+            <div class="button-row camera-actions">
+              <button id="startCamera" class="button primary">
+                ◉ Nyalakan Kamera
+              </button>
+              <button id="captureButton" class="button outline" disabled>
+                Ambil Foto
+              </button>
+            </div>
+            <p id="cameraMessage" class="muted" aria-live="polite">
+              Deteksi otomatis berjalan ketika kamera aktif.
+            </p>
+            <label class="interval-label" for="intervalSelect"
+              >Interval analisis</label
+            >
+            <select id="intervalSelect" class="interval-select">
+              <option value="1500">1,5 detik</option>
+              <option value="2500" selected>2,5 detik</option>
+              <option value="4000">4 detik</option>
+            </select>
+          </article>
+
+          <article class="panel">
+            <div class="panel-title">
+              <span class="panel-icon result-icon">✳</span>
+              <div>
+                <h3>Hasil Deteksi</h3>
+                <p>Prediksi dari model AI</p>
+              </div>
+              <span id="resultBadge" class="badge">MENUNGGU</span>
+            </div>
+
+            <div id="resultEmpty" class="result-empty">
+              <span>🌿</span>
+              <h3>Belum ada hasil</h3>
+              <p>Unggah gambar atau nyalakan kamera untuk memulai deteksi.</p>
+            </div>
+
+            <div id="loadingState" class="loading" hidden>
+              <div class="spinner"></div>
+              <b>Sedang menganalisis...</b>
+              <p>Mohon tunggu.</p>
+            </div>
+
+            <div id="resultContent" hidden>
+              <div id="resultImageWrap" class="result-image-wrap">
+                <img
+                  id="resultImage"
+                  class="result-image"
+                  alt="Gambar yang dianalisis"
+                />
+                <canvas id="detectionCanvas" class="detection-canvas"></canvas>
+              </div>
+              <span class="eyebrow">PREDIKSI PENYAKIT</span>
+              <h2 id="disease">-</h2>
+              <p id="scientificName" class="muted italic"></p>
+
+              <div class="confidence-heading">
+                <span>Tingkat kepercayaan model</span>
+                <b id="confidence">-</b>
+              </div>
+              <div class="progress-track">
+                <div id="confidenceBar"></div>
+              </div>
+              <p id="confidenceNote" class="muted small"></p>
+
+              <div class="description">
+                <h4>Informasi hasil</h4>
+                <p id="description"></p>
+              </div>
+              <div class="advice">
+                <b>✦ Saran pemeriksaan</b>
+                <p id="advice"></p>
+              </div>
+              <details class="predictions">
+                <summary>Lihat skor seluruh kelas</summary>
+                <div id="allPredictions"></div>
+              </details>
+              <p class="disclaimer">
+                Hasil AI adalah prediksi, bukan diagnosis pasti. Periksa tanaman
+                secara langsung.
+              </p>
+            </div>
+            <div id="errorMessage" class="error" role="alert" hidden></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="benefits">
+        <div>
+          <span>🌿</span>
+          <h3>Deteksi Penyakit</h3>
+          <p>Klasifikasi sesuai kelas model.</p>
+        </div>
+        <div>
+          <span>▧</span>
+          <h3>Teknologi AI</h3>
+          <p>Menggunakan model terlatih.</p>
+        </div>
+        <div>
+          <span>◷</span>
+          <h3>Real-Time</h3>
+          <p>Analisis otomatis saat kamera aktif.</p>
+        </div>
+        <div>
+          <span>▯</span>
+          <h3>Responsif</h3>
+          <p>Mendukung komputer dan ponsel.</p>
+        </div>
+      </section>
+
+      <section id="riwayat" class="section">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">AKTIVITAS</span>
+            <h2>Riwayat Deteksi</h2>
+            <p>Hasil yang tersimpan di browser ini.</p>
+          </div>
+          <button id="clearHistory" class="button outline">
+            Hapus Riwayat
+          </button>
+        </div>
+        <div id="historyList" class="history-grid"></div>
+      </section>
+
+      <section id="tentang" class="section about">
+        <div>
+          <span class="eyebrow">TENTANG PROYEK</span>
+          <h2>Kenali kondisi daun bawang dengan LeafDetect</h2>
+        </div>
+        <p>
+          LeafDetect merupakan prototipe klasifikasi penyakit daun bawang
+          berbasis deep learning. Ketepatan hasil bergantung pada kualitas
+          gambar dan kemampuan model.
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a href="#beranda" class="brand"
+        ><span class="brand-icon">🌿</span
+        ><span
+          ><strong>LeafDetect</strong
+          ><small>Deteksi Penyakit Daun Bawang</small></span
+        ></a
+      >
+      <span>Prototipe deteksi penyakit tanaman berbasis AI.</span>
+      <a href="#beranda">Kembali ke atas ↑</a>
+    </footer>
+
+    <!-- Modal Konfirmasi Hapus History -->
+    <div id="deleteModal" class="delete-modal">
+      <div class="delete-modal-content">
+        <div class="delete-modal-icon">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="30"
+            height="30"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 6h18" />
+            <path d="M8 6V4h8v2" />
+            <path d="m19 6-1 14H6L5 6" />
+            <path d="M10 11v5" />
+            <path d="M14 11v5" />
+          </svg>
+        </div>
+
+        <h2 id="deleteModalTitle">Hapus riwayat deteksi?</h2>
+        <p id="deleteModalMessage">
+          Apakah kamu yakin ingin menghapus seluruh riwayat deteksi? Tindakan
+          ini tidak dapat dibatalkan.
+        </p>
+
+        <div class="delete-modal-actions">
+          <button type="button" id="cancelDelete" class="delete-btn-cancel">
+            Batal
+          </button>
+          <button type="button" id="confirmDelete" class="delete-btn-confirm">
+            <span>Ya, Hapus</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="{% static 'script.js' %}"></script>
+  </body>
+</html>

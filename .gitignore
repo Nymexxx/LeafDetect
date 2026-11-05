@@ -12,3 +12,58 @@ certs/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Dataset
+dataset/
+datasets/
+
+# Training dan eksperimen
+runs/
+logs/
+hasil_training/
+training/
+
+# Database lokal Django
+db.sqlite3
+
+# File sementara
+*.log
+
+# Dataset dan backup eksperimen lama
+dataset_objek_negatif/
+backup_yolo/
+
+# Model YOLO
+*.pt
+
+# Eksperimen dan hasil training
+runs/
+
+# Database lokal
+db.sqlite3
+
+# File pengujian
+uji_daun.jpg
+
+# Backup source code
+*_backup.py
+*_backup.js
+main_before_*.py
+
+# File sementara
+.ua/
+
+# Skrip eksperimen dan pemeriksaan dataset
+cek_bbox.py
+cek_dataset.py
+diagnose_model.py
+inspect_wrong_images.py
+show_wrong_images.
+
+# File debug dan backup Django
+detector/hasil_yolo_debug.jpg
+detector/urls_before_yolo.py
+detector/views_before_yolo.py
+
+# Skrip pemeriksaan eksperimen
+show_wrong_images.py

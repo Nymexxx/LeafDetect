@@ -1,5 +1,5 @@
 
-const API_URL = "http://192.168.1.190:8000";
+const API_URL = "http://127.0.0.1:8000";
 const $ = (id) => document.getElementById(id);
 
 const imageInput = $("imageInput");
