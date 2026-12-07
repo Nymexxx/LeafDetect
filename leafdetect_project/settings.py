@@ -26,10 +26,22 @@ SECRET_KEY = os.environ.get(
     "django-insecure-local-development-only"
 )
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# SECURITY WARNING: konfigurasi di berkas ini hanya untuk development.
+# Untuk produksi set DJANGO_DEBUG=0, gunakan SECRET_KEY asli, dan
+# batasi ALLOWED_HOSTS secara eksplisit.
+DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
 
-ALLOWED_HOSTS = []
+
+def env_list(name, default):
+    """Membaca daftar nilai yang dipisahkan koma dari environment."""
+    values = os.environ.get(name, default).split(",")
+    return [value.strip() for value in values if value.strip()]
+
+
+# Tidak menggunakan wildcard. Untuk mengakses server dari HP melalui
+# HTTPS, set DJANGO_ALLOWED_HOSTS, contoh:
+#   Set-Item Env:DJANGO_ALLOWED_HOSTS "127.0.0.1,localhost,192.168.1.28"
+ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost")
 
 
 # Application definition
@@ -41,7 +53,9 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django_extensions',
     'corsheaders',
+
 ]
 
 MIDDLEWARE = [
@@ -126,12 +140,16 @@ STATICFILES_DIRS = [
     BASE_DIR / "static",
 ]
 
+STATIC_ROOT = BASE_DIR / "staticfiles"
+
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-CORS_ALLOWED_ORIGINS = [
-    "http://127.0.0.1:5500",
-    "http://localhost:5500",
-]
+# CORS hanya dibutuhkan oleh frontend standalone (Live Server).
+# Halaman yang disajikan Django memakai origin yang sama.
+CORS_ALLOWED_ORIGINS = env_list(
+    "DJANGO_CORS_ORIGINS",
+    "http://127.0.0.1:5500,http://localhost:5500",
+)

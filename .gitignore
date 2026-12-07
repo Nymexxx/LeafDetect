@@ -1,4 +1,6 @@
-
+# ==========================================
+# Environment dan virtual environment
+# ==========================================
 .venv/
 venv/
 __pycache__/
@@ -6,64 +8,112 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+# ==========================================
+# Kredensial dan sertifikat lokal
+# Private key, sertifikat, dan root CA tidak boleh masuk repository.
+# ==========================================
 certs/
+https/
 *.pem
 *.key
+*.crt
+*.pfx
+*.p12
+
+# ==========================================
+# Editor dan sistem operasi
+# ==========================================
 .vscode/
 .DS_Store
 Thumbs.db
 
+# ==========================================
 # Dataset
+# ==========================================
 dataset/
 datasets/
+dataset_backup*/
+dataset_bersih/
+dataset_objek_negatif/
 
-# Training dan eksperimen
+# ==========================================
+# Backup model, hasil training, dan eksperimen
+# ==========================================
+backups/
+backup_model_*/
+backup_yolo/
 runs/
 logs/
 hasil_training/
 training/
 
-# Database lokal Django
-db.sqlite3
+# ==========================================
+# Hasil audit dataset dan visualisasi
+# ==========================================
+audit_gambar_lama/
+hasil_audit_dataset_phash/
+hasil_pengelompokan_duplikat/
+backend/models/eksperimen_*/
+backend/models/audit_visual/
+backend/models/class_names_bersih.json
+backend/models/gambar_salah_prediksi.csv
 
-# File sementara
-*.log
-
-# Dataset dan backup eksperimen lama
-dataset_objek_negatif/
-backup_yolo/
-
-# Model YOLO
+# ==========================================
+# Model biner
+# Hanya model kanonik MobileNetV2 yang di-commit.
+# ==========================================
+*.keras
+!backend/models/daunai_mobilenetv2.keras
 *.pt
+*.zip
 
-# Eksperimen dan hasil training
-runs/
-
-# Database lokal
+# ==========================================
+# Database lokal Django
+# ==========================================
 db.sqlite3
 
-# File pengujian
-uji_daun.jpg
+# ==========================================
+# Hasil collectstatic
+# ==========================================
+staticfiles/
 
+# ==========================================
+# File sementara
+# ==========================================
+*.log
+.ua/
+uji_daun.jpg
+code runing CChurnGuardbackend
+
+# ==========================================
 # Backup source code
+# ==========================================
 *_backup.py
 *_backup.js
+*.backup*
 main_before_*.py
 
-# File sementara
-.ua/
-
-# Skrip eksperimen dan pemeriksaan dataset
-cek_bbox.py
-cek_dataset.py
+# ==========================================
+# Skrip eksperimen dan pemeriksaan dataset (lokal)
+# ==========================================
+audit_*.py
+cek_*.py
+buat_*.py
+ringkasan_*.py
+galeri_kesalahan_v3.py
+train_model_v2.py
+train_model_v3.py
+train_model_bersih.py
 diagnose_model.py
 inspect_wrong_images.py
-show_wrong_images.
+show_wrong_images.py
+hasil_prediksi_test.csv
+riwayat_training_bersih.csv
 
-# File debug dan backup Django
+# ==========================================
+# File debug Django
+# ==========================================
 detector/hasil_yolo_debug.jpg
 detector/urls_before_yolo.py
 detector/views_before_yolo.py
-
-# Skrip pemeriksaan eksperimen
-show_wrong_images.py

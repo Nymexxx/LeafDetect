@@ -24,6 +24,11 @@ const diseaseInfo = {
         description: "Prediksi model menunjukkan kelas bercak ungu. Konfirmasikan gejala secara langsung karena penyakit lain dapat memiliki tampilan yang mirip.",
         advice: "Periksa pola bercak dan perkembangan gejala. Konsultasikan penanganan dengan petugas pertanian."
     },
+    "bukan_daun_bawang": {
+        scientific: "Bukan daun bawang",
+        description: "Model menilai gambar bukan daun bawang, sehingga tidak dapat diklasifikasikan ke salah satu kelas penyakit.",
+        advice: "Dekatkan kamera ke daun bawang dengan pencahayaan cukup, lalu ambil gambar ulang."
+    },
     "embun bulu": {
         scientific: "Peronospora destructor",
         description: "Prediksi model menunjukkan kelas embun bulu. Periksa daun dan kondisi tanaman untuk memastikan gejala yang terlihat.",
@@ -172,7 +177,7 @@ $("clearButton").addEventListener("click", () => {
     hideError();
 });
 
-// Mengirim gambar ke backend FastAPI
+// Mengirim gambar ke backend Django
 async function requestDetection(blob, filename) {
     const formData = new FormData();
     formData.append("file", blob, filename);

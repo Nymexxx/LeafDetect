@@ -1,0 +1,12 @@
+                   precision    recall  f1-score   support
+
+      bercak ungu       0.83      0.87      0.85        39
+bukan_daun_bawang       0.97      0.97      0.97        39
+       embun bulu       0.84      0.77      0.81        35
+       hawar daun       0.79      0.79      0.79        38
+            moler       1.00      1.00      1.00        43
+            sehat       0.90      0.93      0.91        40
+
+         accuracy                           0.89       234
+        macro avg       0.89      0.89      0.89       234
+     weighted avg       0.89      0.89      0.89       234
